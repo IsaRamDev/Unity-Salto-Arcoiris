@@ -1,0 +1,37 @@
+# ---- Unity: carpetas que Unity vuelve a generar solo ----
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+
+# Archivos de proyecto de VS Code / Visual Studio que Unity regenera
+*.csproj
+*.sln
+*.slnx
+*.suo
+*.user
+*.pidb
+*.booproj
+.vs/
+.idea/
+
+# Builds de Android
+*.apk
+*.aab
+*.apks
+*.symbols.zip
+/SaltoArcoiris-Builds/
+
+# ---- SEGURIDAD: nunca subir llaves de firma ni contraseñas ----
+*.keystore
+*.jks
+CLAVES-*
+google-services.json
+
+# macOS
+.DS_Store
