@@ -15,11 +15,12 @@ using UnityEngine.UI;
 public partial class Juego
 {
     const string DESARROLLADOR = "IsaGa";
+    const string CORREO = "isagapro@gmail.com";
 
     string TextoPrivacidad() => ingles ? PRIVACIDAD_EN : PRIVACIDAD_ES;
 
     const string PRIVACIDAD_ES =
-        "Última actualización: 27 de noviembre de 2026\n\n" +
+        "Última actualización: 3 de diciembre de 2026\n\n" +
         "Salto Arcoíris es un juego de " + DESARROLLADOR + ". Esta política explica qué información se usa cuando juegas.\n\n" +
 
         "1. Lo que se guarda en tu celular\n" +
@@ -35,9 +36,9 @@ public partial class Juego
         "con recompensa solo aparecen si tú decides verlos.\n\n" +
 
         "3. Estadísticas de uso\n" +
-        "Usamos Google Analytics para Firebase para saber, de forma anónima, cómo se juega: por ejemplo, a qué nivel se llega, " +
-        "si se termina el tutorial o cuánto dura una partida. Esto nos ayuda a mejorar el juego. Estos datos no incluyen tu " +
-        "nombre ni tu correo, y Google los trata según su política de privacidad.\n\n" +
+        "El juego no usa herramientas propias de estadísticas ni de seguimiento. Google Play puede darnos estadísticas " +
+        "generales y anónimas (por ejemplo, número de descargas o cierres inesperados de la app), según la política de " +
+        "privacidad de Google.\n\n" +
 
         "4. Compras\n" +
         "Las compras se hacen por medio de Google Play. Nosotros no recibimos ni guardamos los datos de tu tarjeta ni de tu " +
@@ -51,10 +52,13 @@ public partial class Juego
         "celular. Las compras de Google Play se pueden recuperar con la misma cuenta de Google.\n\n" +
 
         "7. Cambios\n" +
-        "Si cambiamos esta política, publicaremos la nueva versión aquí con su fecha.";
+        "Si cambiamos esta política, publicaremos la nueva versión aquí con su fecha.\n\n" +
+
+        "8. Contacto\n" +
+        "Si tienes preguntas sobre esta política o sobre tus datos, escríbenos a " + CORREO + ".";
 
     const string PRIVACIDAD_EN =
-        "Last updated: November 27, 2026\n\n" +
+        "Last updated: December 3, 2026\n\n" +
         "Rainbow Jump (Salto Arcoíris) is a game by " + DESARROLLADOR + ". This policy explains what information is used when you play.\n\n" +
 
         "1. What is saved on your phone\n" +
@@ -69,9 +73,8 @@ public partial class Juego
         "you buy \"Remove ads\" you will no longer see ads between games; rewarded ads only appear if you choose to watch them.\n\n" +
 
         "3. Usage statistics\n" +
-        "We use Google Analytics for Firebase to learn, anonymously, how the game is played: for example, which level players " +
-        "reach, whether they finish the tutorial, or how long a game lasts. This helps us improve the game. This data does not " +
-        "include your name or email, and Google handles it under its privacy policy.\n\n" +
+        "The game does not use its own analytics or tracking tools. Google Play may give us general, anonymous statistics " +
+        "(for example, number of downloads or app crashes), under Google's privacy policy.\n\n" +
 
         "4. Purchases\n" +
         "Purchases are made through Google Play. We do not receive or store your card or payment account details; we only " +
@@ -85,7 +88,10 @@ public partial class Juego
         "purchases can be restored with the same Google account.\n\n" +
 
         "7. Changes\n" +
-        "If we change this policy, we will publish the new version here with its date.";
+        "If we change this policy, we will publish the new version here with its date.\n\n" +
+
+        "8. Contact\n" +
+        "If you have questions about this policy or your data, write to us at " + CORREO + ".";
 
     void CrearPanelPrivacidad()
     {

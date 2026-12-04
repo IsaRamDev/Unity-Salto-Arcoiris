@@ -18,10 +18,14 @@ public partial class Juego : MonoBehaviour
     const float R = 0.625f;              // radio del personaje
     const float JX = 2.5f;               // posición horizontal fija del personaje
     const float GRAVEDAD = 72f;
-    const float SALTO = 26f, SALTO2 = 22.5f;
-    const float VEL_INICIAL = 9.5f, VEL_MAX = 32f, ACELERACION = 0.3f;
+    // Salto variable: un toque rápido = brinco bajito; dejarlo presionado = brinco alto.
+    // Mientras mantienes presionado (hasta IMPULSO_MAX seg.) la gravedad casi no jala.
+    const float SALTO = 18f, SALTO2 = 15.5f;          // impulso del toque (brinco mínimo)
+    const float IMPULSO_MAX = 0.22f;                  // cuánto tiempo cuenta dejarlo presionado
+    const float GRAVEDAD_IMPULSO = 0.3f;              // gravedad mientras se mantiene (30%)
+    const float VEL_INICIAL = 7f, VEL_MAX = 32f, ACELERACION = 0.15f;
     const float SUBIDA_NIVEL = 1.6f;     // cuánto más rápido arranca cada nivel nuevo
-    const float DIST_NIVEL = 100f;       // = 320 puntos por nivel
+    const float SEG_NIVEL = 18f;         // cada nivel dura 18 segundos
     const float CAM_TAM = 10f, CAM_Y = 6.25f, TECHO = 16.25f;  // el suelo está en y = 0
     const int RASTRO = 22, NPART = 80;
 
@@ -83,6 +87,7 @@ public partial class Juego : MonoBehaviour
     Transform jugador; SpriteRenderer jCuerpo, jBrillo;
     GameObject accOro, accGalaxia; SpriteRenderer burbuja; readonly List<SpriteRenderer> estrellitas = new List<SpriteRenderer>();
     float jy, jvy; int saltos;
+    bool impulsando; float tiempoImpulso;
 
     // Partida
     float vel, distancia, paisaje, siguiente, invencible, tiempo;
@@ -322,7 +327,7 @@ public partial class Juego : MonoBehaviour
         foreach (var e in estrellas) Destroy(e.t.gameObject);
         estrellas.Clear();
         rastro.Clear();
-        jy = R; jvy = 0f; saltos = 0;
+        jy = R; jvy = 0f; saltos = 0; impulsando = false;
         vel = VEL_INICIAL; distancia = 0f; siguiente = 10f;
         nEstrellas = 0; estrellasGuardadas = 0; revividas = 0; tiempoPartida = 0f; yaDuplico = false; estrellasExtra = 0; escudo = TieneEscudo(); invencible = 0f;
         mundoAct = 0; mundoPrev = 0; mezcla = 1f;
@@ -403,6 +408,18 @@ public partial class Juego : MonoBehaviour
         return toque && !SobreBotonesHUD(pos);
     }
 
+    // ¿Sigue presionado el dedo / botón / tecla?
+    bool Presionado()
+    {
+#if ENABLE_INPUT_SYSTEM
+        return (Touchscreen.current != null && Touchscreen.current.primaryTouch.press.isPressed) ||
+               (Mouse.current != null && Mouse.current.leftButton.isPressed) ||
+               (Keyboard.current != null && (Keyboard.current.spaceKey.isPressed || Keyboard.current.upArrowKey.isPressed));
+#else
+        return Input.GetMouseButton(0) || Input.GetKey(KeyCode.Space) || Input.GetKey(KeyCode.UpArrow);
+#endif
+    }
+
     bool Atras()
     {
 #if ENABLE_INPUT_SYSTEM
@@ -417,6 +434,7 @@ public partial class Juego : MonoBehaviour
         if (saltos >= 2) return;
         jvy = saltos == 0 ? SALTO : SALTO2;
         saltos++;
+        impulsando = true; tiempoImpulso = 0f;
         AvanzarPista();
         Sonar(saltos == 1 ? Sonidos.Salto : Sonidos.Salto2);
         Chispas(JX, jy - R, saltos == 1 ? Color.white : AMARILLO, 10);
@@ -434,10 +452,9 @@ public partial class Juego : MonoBehaviour
         invencible = Mathf.Max(0f, invencible - dt);
 
         // ¿Subió de nivel?
-        int n = Mathf.FloorToInt(distancia / DIST_NIVEL) + 1;
-        if (n != nivel)
+        if (tiempoNivel >= SEG_NIVEL)
         {
-            nivel = n; tiempoNivel = 0f;
+            nivel++; tiempoNivel = 0f;
             if (nivel > datos.nivelMax) { datos.nivelMax = nivel; datos.Guardar(); }
             Evento("nivel_alcanzado", ("nivel", nivel));
             int m = (nivel - 1) % mundos.Length;   // el escenario va rotando de colores
@@ -449,7 +466,13 @@ public partial class Juego : MonoBehaviour
         }
 
         // Física del salto
-        jvy -= GRAVEDAD * dt;
+        float g = GRAVEDAD;
+        if (impulsando)
+        {
+            if (Presionado() && jvy > 0f && tiempoImpulso < IMPULSO_MAX) { g *= GRAVEDAD_IMPULSO; tiempoImpulso += dt; }
+            else impulsando = false;   // al soltar, ya no sube más
+        }
+        jvy -= g * dt;
         jy += jvy * dt;
         if (jy <= R) { jy = R; jvy = 0f; saltos = 0; }
 
@@ -543,9 +566,7 @@ public partial class Juego : MonoBehaviour
             else if (tipo == 1) { var c = NuevaCaja(x0, 1.06f, 1.6f); NuevoPico(x0 + c.w); } // caja + pico
             else { NuevoPico(x0); NuevoPico(x0 + 1.31f); NuevoPico(x0 + 2.62f); }           // pico triple
             float alto = tipo == 1 ? 1.6f : 1.31f;
-            if (Random.value < 0.5f)
-                for (int i = 0; i < 4; i++)
-                    CrearEstrella(x0 + 1.3f + (i - 1.5f) * 1.06f, alto + 2.6f + Mathf.Sin((i + 0.5f) / 4f * Mathf.PI) * 1.25f);
+            if (Random.value < 0.5f) ArcoEstrellas(x0 + 1.3f, alto);
         }
         else
         {
@@ -557,14 +578,28 @@ public partial class Juego : MonoBehaviour
                 float altoMax = Mathf.Min(2.9f, 2.25f + (nivel - 1) * 0.1f);   // cajas un poco más altas cada nivel
                 o = NuevaCaja(x0, Random.Range(1.06f, anchoMax), Random.Range(1.12f, altoMax));
             }
-            if (Random.value < 0.6f)
-                for (int i = 0; i < 4; i++)
-                    CrearEstrella(o.x + o.w / 2f + (i - 1.5f) * 1.06f, o.h + 2.19f + Mathf.Sin((i + 0.5f) / 4f * Mathf.PI) * 1.25f);
+            if (Random.value < 0.6f) ArcoEstrellas(o.x + o.w / 2f, o.h);
         }
 
         // Espacio hasta el siguiente: se achica con cada nivel, pero siempre deja tiempo de reaccionar
         float apretado = Mathf.Max(0.45f, 1f - (nivel - 1) * 0.07f);
         siguiente = Random.Range(7.2f, 13.4f) * apretado + vel * 0.38f;
+    }
+
+    // Arco de 4 estrellas sobre un obstáculo, a una altura al azar:
+    //  - bajas: se toman con un toque rápido (brinco bajito)
+    //  - altas: hay que dejar presionado para el brinco alto
+    //  - muy altas (desde el nivel 2): hace falta el doble salto
+    void ArcoEstrellas(float cx, float alto)
+    {
+        float r = Random.value;
+        float probMuyAlta = nivel < 2 ? 0f : Mathf.Min(0.3f, 0.1f + nivel * 0.03f);
+        float cima, curva;
+        if (r < probMuyAlta) { cima = Mathf.Max(alto + 4f, 7f); curva = 1f; }
+        else if (r < probMuyAlta + (1f - probMuyAlta) * 0.5f) { cima = alto + 1.4f; curva = 0.5f; }
+        else { cima = Mathf.Min(alto + 3.4f, 5.4f); curva = 1.25f; }
+        for (int i = 0; i < 4; i++)
+            CrearEstrella(cx + (i - 1.5f) * 1.06f, cima - curva + Mathf.Sin((i + 0.5f) / 4f * Mathf.PI) * curva);
     }
 
     Obs NuevoObs(float x, string tipo)
@@ -692,7 +727,7 @@ public partial class Juego : MonoBehaviour
         invencible = 2f;
         for (int i = obstaculos.Count - 1; i >= 0; i--)
             if (obstaculos[i].x < 8.1f) { Destroy(obstaculos[i].go); obstaculos.RemoveAt(i); }
-        jy = R; jvy = 0f; saltos = 0;
+        jy = R; jvy = 0f; saltos = 0; impulsando = false;
         Mostrar(null);
         StartCoroutine(CuentaRegresiva());
     }

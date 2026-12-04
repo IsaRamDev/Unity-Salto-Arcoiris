@@ -31,7 +31,7 @@ public partial class Juego
         // ---------- Juego ----------
         { "hud_record",        new[] { "Récord {0}  ·  Nivel {1}", "Best {0}  ·  Level {1}" } },
         { "nivel_cartel",      new[] { "Nivel {0}\n¡Más rápido!", "Level {0}\nFaster!" } },
-        { "pista_saltar",      new[] { "¡Toca para saltar!", "Tap to jump!" } },
+        { "pista_saltar",      new[] { "¡Toca para saltar! Mantén para más alto", "Tap to jump! Hold to go higher" } },
         { "pista_doble",       new[] { "¡Toca otra vez en el aire!", "Tap again in the air!" } },
 
         // ---------- Pausa ----------
@@ -129,7 +129,7 @@ public partial class Juego
         { "anuncio_premio",    new[] { "Mira el anuncio completo para duplicar tu premio", "Watch the whole ad to double your reward" } },
 
         // ---------- Tutorial ----------
-        { "tut_1",             new[] { "Toca la pantalla\npara saltar", "Tap the screen\nto jump" } },
+        { "tut_1",             new[] { "Toca para saltar.\nToque rápido = brinco bajito,\ndéjalo presionado = brinco alto", "Tap to jump.\nQuick tap = small hop,\nhold it = big jump" } },
         { "tut_2",             new[] { "Toca otra vez en el aire\npara un doble salto", "Tap again in the air\nfor a double jump" } },
         { "tut_3",             new[] { "Esquiva picos, cajas y nubes gruñonas.\n¡Cada nivel va más rápido!", "Dodge spikes, boxes and grumpy clouds.\nEvery level gets faster!" } },
         { "tut_4",             new[] { "Junta estrellas para desbloquear\npersonajes con poderes", "Collect stars to unlock\ncharacters with powers" } },

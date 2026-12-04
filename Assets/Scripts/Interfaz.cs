@@ -995,6 +995,15 @@ public partial class Juego
     Button Enlace(Transform padre, string s, System.Action accion)
     {
         var b = Btn(padre, s, new Color(1, 1, 1, 0f), Color.white, accion, 600, 100, 42);
+        // Subrayado para que se note que se puede tocar
+        var t = b.GetComponentInChildren<Text>();
+        float ancho = Mathf.Min(t.preferredWidth, 600f - 36f);
+        var linea = NuevoRT("Subrayado", b.transform);
+        linea.anchorMin = linea.anchorMax = linea.pivot = new Vector2(0.5f, 0.5f);
+        linea.anchoredPosition = new Vector2(0f, -28f);
+        linea.sizeDelta = new Vector2(ancho, 4f);
+        var img = linea.gameObject.AddComponent<Image>();
+        img.color = new Color(1f, 1f, 1f, 0.75f); img.raycastTarget = false;
         return b;
     }
 
