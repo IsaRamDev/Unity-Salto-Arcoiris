@@ -157,6 +157,7 @@ public partial class Juego : MonoBehaviour
         NuevaPartida();
         IrAlInicio();
         if (PremioDisponible()) AbrirPremio();   // la ventanita del premio sale sola si hay
+        IniciarMonetizacion();                   // AdMob y Google Play (ver Monetizacion.cs)
     }
 
     void CrearDatosFijos()
@@ -355,6 +356,7 @@ public partial class Juego : MonoBehaviour
     void Update()
     {
         float dt = Mathf.Min(Time.unscaledDeltaTime, 1f / 30f);
+        EjecutarPendientes();   // avisos de AdMob y Google Play
         tiempo += dt;
         AjustarCamara();
         AplicarZonaSegura();

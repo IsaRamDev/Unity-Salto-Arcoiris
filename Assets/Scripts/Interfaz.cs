@@ -216,8 +216,8 @@ public partial class Juego
         btnDuplicar = Btn(c, "", Color.white, ROSA, Duplicar, 720, 120, 46);
         // Reiniciar (desde el nivel 1): en rosa para que no se confunda con revivir
         btnDeNuevo = Btn(c, T("reiniciar"), ROSA, Color.white, JugarOtraVez);
-        btnFinSinAnuncios = Enlace(c, T("quitar_precio", PrecioDe(ID_SIN_ANUNCIOS)), () => Comprar(ID_SIN_ANUNCIOS, ok => PintarBotonesFin()));
-        Enlace(c, T("inicio"), IrAlInicio);
+        btnFinSinAnuncios = ConPrecio(Enlace(c, T("quitar_precio", PrecioDe(ID_SIN_ANUNCIOS)), () => Comprar(ID_SIN_ANUNCIOS, ok => PintarBotonesFin())),
+            () => T("quitar_precio", PrecioDe(ID_SIN_ANUNCIOS))); Enlace(c, T("inicio"), IrAlInicio);
     }
 
     void CrearPanelPausa()
@@ -295,13 +295,14 @@ public partial class Juego
         foreach (var p in PRODUCTOS)
         {
             if (p.estrellas <= 0) continue;
-            string id = p.id;
-            Btn(col, NombreProducto(p) + " · " + PrecioDe(p.id) + (p.etiqueta != null ? "\n" + T(p.etiqueta) : ""), AMARILLO, OSCURO,
-                () => Comprar(id, ok => PintarTienda()), 800, 120, 42);
+            string id = p.id; var prod = p;
+            System.Func<string> texto = () => NombreProducto(prod) + " · " + PrecioDe(prod.id) + (prod.etiqueta != null ? "\n" + T(prod.etiqueta) : "");
+            ConPrecio(Btn(col, texto(), AMARILLO, OSCURO, () => Comprar(id, ok => PintarTienda()), 800, 120, 42), texto);
         }
         TxtCol(col, T("pago_unico"), 36, new Color(1, 1, 1, 0.85f), 50);
-        btnSinAnuncios = Btn(col, T("quitar_precio", PrecioDe(ID_SIN_ANUNCIOS)), Color.white, ROSA,
-                             () => Comprar(ID_SIN_ANUNCIOS, ok => PintarTienda()), 800, 120, 44);
+        btnSinAnuncios = ConPrecio(Btn(col, T("quitar_precio", PrecioDe(ID_SIN_ANUNCIOS)), Color.white, ROSA,
+            () => Comprar(ID_SIN_ANUNCIOS, ok => PintarTienda()), 800, 120, 44),
+            () => T("quitar_precio", PrecioDe(ID_SIN_ANUNCIOS)));
         txtExplicaSinAnuncios = TxtCol(col, T("sin_anuncios_exp"), 34, new Color(1, 1, 1, 0.85f), 90);
         txtYaSinAnuncios = TxtCol(col, T("ya_sin_anuncios"), 40, MENTA, 120);
 
@@ -610,6 +611,7 @@ public partial class Juego
         btnAnuncioGratis.GetComponentInChildren<Text>().text = quedan > 0
             ? T("anuncio_gratis_btn", ESTRELLAS_POR_ANUNCIO, quedan)
             : T("vuelve_estrellas");
+        btnAnuncioGratis.gameObject.SetActive(!datos.sinAnuncios);   // quien pagó no ve el "+30 estrellas"
         btnSinAnuncios.gameObject.SetActive(!datos.sinAnuncios);
         txtExplicaSinAnuncios.gameObject.SetActive(!datos.sinAnuncios);
         txtYaSinAnuncios.gameObject.SetActive(datos.sinAnuncios);
