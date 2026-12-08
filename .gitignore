@@ -35,3 +35,6 @@ google-services.json
 
 # macOS
 .DS_Store
+
+# Archivos temporales de la compilación nativa de Android
+/.utmp/

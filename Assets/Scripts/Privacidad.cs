@@ -41,8 +41,11 @@ public partial class Juego
         "privacidad de Google.\n\n" +
 
         "4. Compras\n" +
-        "Las compras se hacen por medio de Google Play. Nosotros no recibimos ni guardamos los datos de tu tarjeta ni de tu " +
-        "cuenta de pago; solo recibimos la confirmación de que la compra se hizo, para darte lo que compraste.\n\n" +
+        "Las compras se hacen por medio de Google Play, usando el sistema de compras de Unity (Unity In-App Purchasing). " +
+        "Nosotros no recibimos ni guardamos los datos de tu tarjeta ni de tu cuenta de pago; solo recibimos la confirmación " +
+        "de que la compra se hizo, para darte lo que compraste. Para procesar las compras y detectar errores, Unity puede " +
+        "recopilar el historial de compras, un identificador del usuario y del dispositivo, la ubicación aproximada y datos " +
+        "de diagnóstico y rendimiento de la app, según su propia política de privacidad.\n\n" +
 
         "5. Niños\n" +
         "Este juego no está dirigido a menores de 13 años y no recopilamos a sabiendas datos personales de niños.\n\n" +
@@ -77,8 +80,11 @@ public partial class Juego
         "(for example, number of downloads or app crashes), under Google's privacy policy.\n\n" +
 
         "4. Purchases\n" +
-        "Purchases are made through Google Play. We do not receive or store your card or payment account details; we only " +
-        "receive confirmation that the purchase was made, so we can give you what you bought.\n\n" +
+        "Purchases are made through Google Play, using Unity's purchasing system (Unity In-App Purchasing). We do not " +
+        "receive or store your card or payment account details; we only receive confirmation that the purchase was made, " +
+        "so we can give you what you bought. To process purchases and detect errors, Unity may collect purchase history, " +
+        "a user and device identifier, approximate location, and app diagnostics and performance data, under its own " +
+        "privacy policy.\n\n" +
 
         "5. Children\n" +
         "This game is not directed at children under 13 and we do not knowingly collect personal data from children.\n\n" +
