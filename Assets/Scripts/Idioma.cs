@@ -94,7 +94,7 @@ public partial class Juego
         { "prod_skin_galaxia",    new[] { "Galaxia", "Galaxy" } },
         { "etiq_popular",      new[] { "¡El más popular!", "Most popular!" } },
         { "etiq_mejor",        new[] { "¡El mejor precio!", "Best value!" } },
-        { "desc_sin_anuncios", new[] { "Un solo pago. Sin anuncios entre partidas y revivir gratis al chocar.", "One payment. No ads between games and a free revive when you crash." } },
+        { "desc_sin_anuncios", new[] { "Un solo pago. Cero anuncios: los premios se dan al instante y siempre revives gratis.", "One payment. Zero ads: rewards are instant and you always revive for free." } },
         { "desc_estrellas",    new[] { "Para desbloquear personajes más rápido.", "Unlock characters faster." } },
         { "desc_skin",         new[] { "Personaje exclusivo con poder: {0}. Es tuyo para siempre.", "Exclusive character with a power: {0}. Yours forever." } },
         { "gracias_compra",    new[] { "¡Gracias por tu compra!", "Thanks for your purchase!" } },
