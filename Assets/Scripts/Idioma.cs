@@ -68,8 +68,8 @@ public partial class Juego
         { "vuelve_estrellas",  new[] { "Vuelve mañana por más\nestrellas gratis", "Come back tomorrow\nfor more free stars" } },
         { "pago_unico",        new[] { "Pago único", "One-time purchase" } },
         { "quitar_precio",     new[] { "Quitar anuncios · {0}", "Remove ads · {0}" } },
-        { "sin_anuncios_exp",  new[] { "Sin anuncios entre partidas y revivir gratis al chocar", "No ads between games and a free revive when you crash" } },
-        { "ya_sin_anuncios",   new[] { "Ya compraste \"Quitar anuncios\":\nsin anuncios y revivir gratis", "You bought \"Remove ads\":\nno ads and free revives" } },
+        { "sin_anuncios_exp",  new[] { "Cero anuncios: premios al instante y revivir gratis siempre", "Zero ads: instant rewards and always revive for free" } },
+        { "ya_sin_anuncios",   new[] { "Ya compraste \"Quitar anuncios\":\ncero anuncios y revivir gratis", "You bought \"Remove ads\":\nzero ads and free revives" } },
         { "cerrar",            new[] { "Cerrar", "Close" } },
 
         // ---------- Personajes ----------
@@ -123,6 +123,8 @@ public partial class Juego
         { "comprar_simulado",  new[] { "Comprar (simulado)", "Buy (simulated)" } },
         { "cancelar",          new[] { "Cancelar", "Cancel" } },
         { "ver_completo",      new[] { "Hay que ver el anuncio completo", "You need to watch the whole ad" } },
+        { "duplicar_gratis",   new[] { "Duplicar: +{0} estrellas", "Double: +{0} stars" } },
+        { "reclamar_x2_gratis",new[] { "Reclamar x2", "Claim x2" } },
         { "anuncio_no_listo",  new[] { "El anuncio aún no está listo. Intenta en unos segundos", "The ad isn't ready yet. Try again in a few seconds" } },
         { "tienda_no_lista",   new[] { "La tienda no está disponible. Revisa tu conexión", "The store isn't available. Check your connection" } },
         { "compra_no_completada", new[] { "La compra no se completó", "The purchase wasn't completed" } },

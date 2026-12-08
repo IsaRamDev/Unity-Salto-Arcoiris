@@ -493,7 +493,7 @@ public partial class Juego
     {
         txtFinGanadas.text = T("mas_estrellas", nEstrellas + estrellasExtra);
 
-        bool gratis = datos.sinAnuncios && revividas == 0;   // con "Quitar anuncios" la 1ª vez es gratis
+        bool gratis = datos.sinAnuncios;   // con "Quitar anuncios" revivir siempre es gratis
         btnRevivirAnuncio.GetComponentInChildren<Text>().text = gratis ? T("revivir_gratis") : T("revivir_anuncio");
         btnRevivirEstrellas.gameObject.SetActive(!gratis);
         int costo = CostoRevivir();
@@ -507,7 +507,7 @@ public partial class Juego
 
         int extra = nEstrellas;
         btnDuplicar.gameObject.SetActive(!yaDuplico && extra > 0);
-        btnDuplicar.GetComponentInChildren<Text>().text = T("duplicar", extra);
+        btnDuplicar.GetComponentInChildren<Text>().text = T(datos.sinAnuncios ? "duplicar_gratis" : "duplicar", extra);
         // La oferta de quitar anuncios aparece discreta (enlace) solo a quien ya jugó varias veces
         btnFinSinAnuncios.gameObject.SetActive(!datos.sinAnuncios && derrotasSesion >= PARTIDAS_ENTRE_INTERSTICIALES);
     }
@@ -517,7 +517,7 @@ public partial class Juego
 
     void RevivirConAnuncio()
     {
-        if (datos.sinAnuncios && revividas == 0) { Evento("revivir", ("tipo", "gratis"), ("nivel", nivel)); Revivir(); return; }
+        if (datos.sinAnuncios) { Evento("revivir", ("tipo", "gratis"), ("nivel", nivel)); Revivir(); return; }
         VerAnuncioRecompensado(T("anuncio_revivir"), completo =>
         {
             if (completo) { Evento("revivir", ("tipo", "anuncio"), ("nivel", nivel)); Revivir(); }

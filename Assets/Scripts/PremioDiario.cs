@@ -137,6 +137,7 @@ public partial class Juego
         btnReclamarX2.gameObject.SetActive(hay);
         txtPremioVuelve.gameObject.SetActive(!hay);
         if (hay) btnReclamar.GetComponentInChildren<Text>().text = T("reclamar", PREMIOS[toca]);
+        btnReclamarX2.GetComponentInChildren<Text>().text = T(datos.sinAnuncios ? "reclamar_x2_gratis" : "reclamar_x2");
     }
 
     void ReclamarPremio(bool doble)

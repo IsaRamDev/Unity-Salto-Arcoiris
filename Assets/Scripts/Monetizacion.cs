@@ -167,7 +167,7 @@ public partial class Juego
     // Precio en la moneda del jugador (lo da Google Play). Mientras no llega, el de referencia.
     string PrecioDe(string id)
     {
-        if (!MODO_PRUEBA && productosTienda.TryGetValue(id, out var real) && real.metadata != null &&
+        if (!MODO_PRUEBA && !Application.isEditor && productosTienda.TryGetValue(id, out var real) && real.metadata != null &&
             !string.IsNullOrEmpty(real.metadata.localizedPriceString))
             return real.metadata.localizedPriceString;
         var p = BuscarProducto(id);
@@ -226,6 +226,8 @@ public partial class Juego
     // Llama a alTerminar(true) solo si el jugador vio el anuncio completo
     void VerAnuncioRecompensado(string titulo, System.Action<bool> alTerminar)
     {
+        // Quien pagó "Quitar anuncios" recibe la recompensa al instante, sin ningún anuncio
+        if (datos.sinAnuncios) { alTerminar(true); return; }
         System.Action<bool> conEvento = completo =>
         {
             if (completo) Evento("anuncio_visto", ("tipo", "recompensa"));
